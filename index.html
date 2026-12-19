@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>长安 · 天宝春游图</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="city" aria-label="唐长安三维场景"></canvas>
+<div id="hud"><div id="markers"></div>
+<header><div class="seal">大唐<br>天寶</div><div><h1>长安</h1><div class="sub">天 宝 春 游 图</div></div></header>
+<div class="tools">
+<div id="lights"><button class="active">晴昼</button><button>斜阳</button><button>灯夜</button></div>
+<button id="stroll" title="漫步 V">漫步</button><button id="openAtlas" title="坊市图" aria-label="坊市图">图</button><button id="info" title="游览说明" aria-label="游览说明">?</button>
+<button id="hide" title="隐藏界面 H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+</div>
+<div class="location"><span></span><b id="place"></b><span></span></div>
+<section id="wardTour">
+<div id="wardNote" hidden><strong id="activity"></strong><div id="wardRecord"></div></div>
+<div class="trail"><button id="prevWard" title="上一坊" aria-label="上一坊">‹</button><button id="nextWard" title="下一坊 N">游下一坊 ›</button><button id="another" title="切换坊内两景 F">访别院</button><button id="road">看坊街</button></div>
+</section>
+<section id="courtTrail" hidden><div id="courtNotes" hidden><strong id="courtName"></strong><div id="courtText"></div></div>
+<div class="trail"><button id="courtPrev" aria-label="皇城上一景">‹</button><button id="courtNext">下一景 ›</button><button id="courtList">选景</button><button id="audience" hidden>登殿</button><button id="entrance" hidden>看院门</button></div></section>
+<aside><canvas id="map" width="360" height="380" title="点击城图移动" aria-label="点击城图移动"></canvas><div>北 ↑　<span id="level">街巷</span>　南 ↓</div></aside>
+<div id="buttons"><button id="plus" title="拉近">＋</button><button id="minus" title="拉远">−</button><button id="north" title="朝北">北</button></div>
+<footer><div id="hint">拖动漫游　 ·　 滚轮缩放　 ·　 右键转向　 ·　 H 隐藏界面</div>
+<nav></nav></footer>
+</div>
+<button id="restore" hidden>显</button>
+<dialog><button id="close">×</button><h2>长安春游</h2>
+<p>点「皇城巡游」或按 P 选择宫门、御街、宫苑和三十处院落。按 [ 或 ] 切景，选中官署后可在院门与前庭间切换。</p>
+<p>「图」可以点选全城各坊。先选「里巷」再点坊名，可直接落到坊内漫步，进入寺观片区会从庭院起步。「游下一坊」或 N 键先带你看十六处坊内风物，再依次游遍其他街坊。点「访别院」或按 F 切换同坊两处风景。点「看坊街」进入横街，或点「看院落」俯览寺观。左侧小字为历史线索，活动为艺术推演。</p>
+<p>按 V 或点「漫步」进入街巷，点地面走到附近，也能用 WASD 行走，按住 Shift 快行。拖动转向，滚轮缩放。再按 V 恢复自由镜头。</p>
+<p>点下方地名直达，或点右侧城图选址。拖动或用 WASD 移动，滚轮缩放，右键拖动或 Q / E 转向。双击地面拉近，按空格纵览全城，按 H 收起界面。触屏可双指缩放、旋转。</p>
+<p>画面取意于天宝年间的长安。外郭以考古实测长宽为比例依据，朱雀大街贯通皇城与明德门，两市各占两坊。大明宫在北，曲江池在东南。</p>
+<p>坊内院落、游人、树木与店铺为艺术推演。为方便游览，建筑和人物相对城市尺度放大。灯夜表现节庆放灯时的想象，日常夜禁与开闭市时刻未模拟。</p>
+<a href="README.md" target="_blank">查看考据与场景说明 ↗</a></dialog>
+<dialog id="atlasPanel"><button id="back">×</button><h2>长安坊市图</h2><div id="mapTools"><button id="mainView" class="active">主景</button><button id="sideView">别院</button><button id="laneView">里巷</button><input id="findPlace" type="search" placeholder="搜坊名、寺观或活动" aria-label="搜坊名、寺观或活动"></div><p id="mapTip">北 ↑　点坊名直达。小字为游览主题，生活场景为艺术推演。</p><div id="grid"></div></dialog>
+<dialog id="courtPanel"><button id="courtClose" aria-label="关闭巡游">×</button><h2>皇城巡游</h2>
+<p>循御街入太极宫，移步大明宫。点景名直达，按 V 落地漫步。</p>
+<div class="axisRoutes"><strong>丹凤门至含元殿</strong><button data-slope="-1">循西龙尾道</button><button data-slope="0">走中轴御阶</button><button data-slope="1">循东龙尾道</button></div>
+<div id="royalSpots"></div><h3>三十院 · 台省寺卫与礼制建筑</h3><div id="officeSpots"></div>
+<p>按 P 展开巡游，方括号键切换前后景。方位参考《长安志》，院落有合并，陈设为游览创作。</p></dialog>
+<div id="loading">长　安<small>正在铺展城图</small></div>
+<script src="vendor/three.js"></script><script src="pixel-art/changan/atlas.js"></script>
+<script src="pixel-art/imperial/surface.js"></script><script src="pixel-art/stonework/stone.js"></script><script src="pixel-art/phoenix/loom.js"></script><script src="engine.js"></script><script src="canopy.js"></script><script src="brocade.js"></script><script src="buildings.js"></script><script src="ward-names.js"></script><script src="craft.js"></script><script src="districts.js"></script><script src="streetlife.js"></script><script src="variations.js"></script><script src="avenues.js"></script><script src="halls.js"></script><script src="palaces.js"></script><script src="neighborhood.js"></script><script src="wardPlans.js"></script><script src="compounds.js"></script><script src="precincts.js"></script><script src="waterways.js"></script><script src="everyday.js"></script><script src="lanes.js"></script><script src="royal.js"></script><script src="taiji.js"></script><script src="daming.js"></script><script src="ministries.js"></script><script src="imperial.js"></script><script src="palaceWings.js"></script><script src="ministryArchitecture.js"></script><script src="botany.js"></script><script src="stonework.js"></script><script src="hanyuanHall.js"></script><script src="longwei.js"></script><script src="pixel-art/honour/figures.js"></script><script src="honour.js"></script><script src="danfeng.js"></script><script src="city.js"></script><script src="tour.js"></script><script src="wards.js"></script><script src="walk.js"></script><script src="palaceTour.js"></script><script src="audience.js"></script>
+</body></html>

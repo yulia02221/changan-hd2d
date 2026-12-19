@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丹凤门至含元殿 · 漫步对照</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#373128,#181717 72%);color:#f7e5c5;margin:0;min-height:100vh;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1510px;padding:26px 4vw;margin:auto}
+header,nav,section{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #e9bb7f47;margin-bottom:18px}
+h1,h2{font:normal clamp(22px,2.2vw,32px) KaiTi,serif;margin:0;letter-spacing:.07em}
+h2{font-size:24px}b{border:1px solid #e58b56;padding:6px;background:#9b3926;font:17px KaiTi,serif;vertical-align:middle;margin-right:12px}
+a,button,select{color:inherit;text-decoration:none;font:inherit;padding:7px 13px;border:1px solid #a5835f;border-radius:3px;background:#252321;cursor:pointer}
+a:last-child{background:#9c3922}a:hover,button:hover,select:hover{border-color:#ffdb89}
+article{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:19px 0}
+figure{margin:0;position:relative}img{width:100%;display:block;aspect-ratio:8/5;height:auto;border:1px solid #896e4d}
+figcaption{font-size:14px;position:absolute;top:12px;left:12px;background:#180f0ad9;padding:4px 11px;border-left:3px solid #cc9c68}
+figure:last-child figcaption{background:#8e301fe0}p{font-size:14px;color:#cdbc9d}small{font:15px Georgia;color:#e6af70;letter-spacing:.06em;margin-right:12px}
+#strip{display:flex;overflow-x:auto;padding:4px 2px 13px;gap:8px;scrollbar-color:#8e6b47 #201f1d}
+#strip button{flex:none;font-size:13px;padding:3px;width:124px;border-color:transparent}
+#strip img{margin-bottom:5px;border:0}#strip button[aria-pressed=true]{border-color:#fac778;color:#f9ca73}
+@media(max-width:760px){article{grid-template-columns:1fr;gap:9px}header{margin-bottom:13px}main{padding:16px 3vw}button,select,a{font-size:14px;padding:6px 10px}nav{gap:6px}#strip button{width:104px}}
+</style>
+<main>
+<header><h1><b>长安</b>丹凤门至含元殿</h1><nav><a href="丹凤门至含元殿·东龙尾道.mp4">▷ 东线实录</a><a href="含元殿·龙尾道.html">入城漫步 ↗</a></nav></header>
+<section><h2 aria-live="polite"><small id="count"></small><span id="place"></span></h2><nav><button id="prev" aria-label="上一处">←</button><select id="options" aria-label="跳转到"></select><button id="next" aria-label="下一处">→</button></nav></section>
+<article><figure><img id="a" alt="上版步行效果"><figcaption>上版</figcaption></figure><figure><img id="b" alt="新版步行效果"><figcaption>本版</figcaption></figure></article>
+<div id="strip"></div>
+<p>两版均用游戏内漫步模式沿相同路线取景。镜头高度、视野、坡面与行走落点经过调整。按左右键逐景查看，点「入城漫步」后选择「登殿」，可沿东、西龙尾道或中轴御阶行走。</p>
+</main>
+<script>
+const names='门外望阙 近看丹凤门 五门道 穿门见殿 御道仪仗 回望丹凤门 含元殿正面 斜阳全景 御阶下 雕花石阶 殿前双扉 廊下斜望 夜望丹凤门 东坡入口 东坡中段 东坡回望 东坡登台 东廊灯夜 西坡入口 西坡中段 西坡回望 西坡登台 西廊灯夜'.split(' ');
+const el=id=>document.getElementById(id),num=i=>String(i+1).padStart(2,'0'),id=i=>i<13?num(i):(i<18?'e':'w')+((i-13)%5+1);
+const url=(i,t)=>'previews/含元'+t+'景/'+id(i)+'.jpg';
+let active=6;
+function show(i){
+ active=(i+names.length)%names.length;
+ el('count').textContent=num(active)+' / 23';
+ el('place').textContent=names[active];el('options').value=active;
+ el('a').src=url(active,'旧');el('b').src=url(active,'新');
+ const bar=el('strip');
+ Array.from(bar.children).forEach((e,k)=>e.setAttribute('aria-pressed',active===k));
+ bar.scrollLeft=bar.children[active].offsetLeft-bar.offsetLeft-bar.clientWidth/2+60;
+}
+names.forEach((name,i)=>{
+ el('options').add(new Option(num(i)+'　'+name,i));
+ const b=document.createElement('button'),img=document.createElement('img');
+ img.src=url(i,'新');img.alt='';b.append(img,document.createTextNode(name));b.onclick=()=>show(i);el('strip').append(b)
+});
+el('options').onchange=e=>show(+e.target.value);el('prev').onclick=()=>show(active-1);el('next').onclick=()=>show(active+1);
+document.addEventListener('keydown',e=>{if(e.altKey||e.target===el('options'))return;if(e.key==='ArrowLeft')show(active-1);if(e.key==='ArrowRight')show(active+1)});
+show(active)
+</script></html>

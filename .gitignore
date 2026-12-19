@@ -1,0 +1,34 @@
+# Separate video project and external reference project
+/cwnu/
+/PeachBlossomSpring/
+
+# Local credentials, editor files and Python caches
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+.vscode/
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+Thumbs.db
+.DS_Store
+
+# Keep the inputs and records for the comparison pages. Skip scratch renders.
+/previews/*
+!/previews/after/
+!/previews/before/
+!/previews/含元新景/
+!/previews/含元旧景/
+!/previews/漫游新版/
+!/previews/漫游旧版/
+!/previews/御道/
+!/previews/御道旧/
+!/previews/仪仗/
+!/previews/龙尾/
+/previews/仪仗/*
+/previews/龙尾/*
+!/previews/仪仗/check.py
+!/previews/龙尾/inspection.py
